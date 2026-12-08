@@ -1,0 +1,180 @@
+:root {
+  --bg: #f4f4f2;
+  --text: #1c1c1b;
+  --muted: #5e5e5a;
+  --faint: #8a8a85;
+  --rule: #dcdcd8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151514;
+    --text: #ededea;
+    --muted: #a8a8a3;
+    --faint: #7a7a75;
+    --rule: #2c2c2a;
+  }
+}
+
+::selection {
+  background: #f2602a;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Zalando Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.smoke {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 136px 24px 96px;
+}
+
+header {
+  /* Room for the smoke circle above the name (diameter + gap, set in smoke.js). */
+  padding-top: 56px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.bio {
+  margin-top: 20px;
+  max-width: 584px;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--muted);
+}
+
+.bio p + p {
+  margin-top: 16px;
+  /* Slightly narrower than the first paragraph so its second line isn't so short. */
+  max-width: 552px;
+}
+
+section {
+  margin-top: 56px;
+}
+
+.list {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+}
+
+.list li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.year {
+  font-size: 15px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.company a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.company a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.arrow {
+  color: var(--faint);
+}
+
+.company a:hover .arrow {
+  color: var(--text);
+}
+
+.aside {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.title {
+  color: var(--faint);
+}
+
+footer {
+  margin-top: 56px;
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  main {
+    padding: 88px 20px 64px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  section {
+    margin-top: 48px;
+  }
+
+  footer {
+    margin-top: 48px;
+  }
+
+  .list {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .list li {
+    gap: 2px 12px;
+  }
+
+  .title {
+    grid-column: 2;
+  }
+}
