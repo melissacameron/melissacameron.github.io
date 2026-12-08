@@ -100,7 +100,7 @@ section {
 }
 
 .year {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
@@ -156,6 +156,22 @@ footer a:hover {
 
   h1 {
     font-size: 28px;
+  }
+
+  /* One step smaller on phones: 15px text becomes 14px, 14px becomes 13px. */
+  .bio {
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  .list li {
+    font-size: 14px;
+  }
+
+  .year,
+  .aside,
+  footer {
+    font-size: 13px;
   }
 
   section {
