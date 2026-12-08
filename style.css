@@ -85,7 +85,7 @@ section {
   list-style: none;
   border-top: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: 120px 1fr auto;
+  grid-template-columns: 96px 1fr auto;
 }
 
 .list li {
@@ -106,13 +106,16 @@ section {
 }
 
 .company a {
+  font-weight: 450;
   color: var(--text);
   text-decoration: none;
 }
 
 .company a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
 }
 
 .arrow {
@@ -147,6 +150,10 @@ footer a {
 
 footer a:hover {
   color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
 }
 
 @media (max-width: 760px) {
