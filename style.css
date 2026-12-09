@@ -1,23 +1,27 @@
 :root {
-  --bg: #f4f4f2;
-  --text: #1c1c1b;
-  --muted: #5e5e5a;
-  --faint: #8a8a85;
-  --rule: #dcdcd8;
+  --bg: #f4f6f6;
+  --text: #14282e;
+  --muted: #4d6066;
+  --faint: #7f8f94;
+  --rule: #dde3e3;
+  --accent: #2b8797;
+  --error: #b5563d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #151514;
-    --text: #ededea;
-    --muted: #a8a8a3;
-    --faint: #7a7a75;
-    --rule: #2c2c2a;
+    --bg: #0f191c;
+    --text: #e4ecee;
+    --muted: #9fb0b4;
+    --faint: #6d7e83;
+    --rule: #22323a;
+    --accent: #5fb3c1;
+    --error: #e08a70;
   }
 }
 
 ::selection {
-  background: #f2602a;
+  background: var(--accent);
   color: #fff;
 }
 
@@ -447,6 +451,15 @@ footer a:hover {
   color: var(--faint);
 }
 
+/* A short caption under a figure: a step smaller and lighter than body text. */
+.prose .caption {
+  max-width: 520px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--faint);
+}
+
 .prose .quote + .wide {
   margin-top: 40px;
 }
@@ -461,7 +474,7 @@ footer a:hover {
 
 /* A note to self in draft copy, so it can't be missed before publishing. */
 .todo {
-  color: #d9541f;
+  color: var(--error);
 }
 
 /* Short list inside the text, e.g. search queries */
@@ -495,6 +508,41 @@ footer a:hover {
   cursor: zoom-in;
 }
 
+/* A wide image that scrolls sideways, starting at the text column and running
+   off the right edge of the window. The page script sets its width. */
+.hscroll {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-right: 40px;
+  box-sizing: border-box;
+  cursor: grab;
+}
+
+.hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hscroll.dragging {
+  cursor: grabbing;
+}
+
+.hscroll img {
+  display: block;
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: clamp(240px, 38vw, 520px);
+  border-radius: 8px;
+  user-select: none;
+}
+
+.hscroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .lightbox {
   width: 100vw;
   height: 100vh;
@@ -523,7 +571,7 @@ footer a:hover {
   max-width: 100%;
   max-height: 100%;
   border-radius: 8px;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 48px rgba(20, 40, 46, 0.12);
 }
 
 @media (max-width: 760px) {
@@ -603,13 +651,13 @@ footer a:hover {
 
 .gate-remember input {
   margin: 0;
-  accent-color: #f2602a;
+  accent-color: var(--accent);
 }
 
 .gate-error {
   margin-top: 12px;
   font-size: 14px;
-  color: #d9541f;
+  color: var(--error);
 }
 
 @media (max-width: 760px) {

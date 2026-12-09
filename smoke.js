@@ -31,14 +31,17 @@ const SETTINGS = {
 
 // Smoke colors sit just off the page background so the motion is barely there.
 const PALETTES = {
-  light: { colorBack: '#f4f4f2', colorInner: '#f4f4f2', colors: ['#e6e6e1', '#ecece8'] },
-  dark: { colorBack: '#151514', colorInner: '#151514', colors: ['#1d1d1b', '#1d1d1b'] },
+  light: { colorBack: '#f4f6f6', colorInner: '#f4f6f6', colors: ['#e7eded', '#edf2f2'] },
+  dark: { colorBack: '#0f191c', colorInner: '#0f191c', colors: ['#162429', '#162429'] },
 };
 
 const el = document.querySelector('.smoke');
 // <div class="smoke" data-circle="hidden"> keeps the smoke but parks the circle
 // just above the top of the screen (used on project pages).
 const hideCircle = el && el.dataset.circle === 'hidden';
+// <div class="smoke" data-speed="0.12"> overrides SETTINGS.speed for that page
+// (project pages run slower than the homepage).
+const pageSpeed = el && el.dataset.speed ? Number(el.dataset.speed) : SETTINGS.speed;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -111,7 +114,7 @@ function uniforms() {
 }
 
 function speed() {
-  return reducedMotion.matches ? 0 : SETTINGS.speed;
+  return reducedMotion.matches ? 0 : pageSpeed;
 }
 
 if (el) {
