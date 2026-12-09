@@ -217,6 +217,36 @@ footer a:hover {
   color: var(--faint);
 }
 
+dl.meta {
+  margin: 20px 0 0;
+  display: grid;
+  gap: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--faint);
+}
+
+dl.meta div {
+  display: flex;
+  gap: 0.35em;
+}
+
+dl.meta dt {
+  flex-shrink: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+dl.meta dt::after {
+  content: " ·";
+  font-weight: 400;
+  color: var(--faint);
+}
+
+dl.meta dd {
+  margin: 0;
+}
+
 .prose {
   max-width: 584px;
 }
