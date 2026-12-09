@@ -220,6 +220,7 @@ footer a:hover {
 /* Case study headers: subtitle sits a little closer to the title. */
 header:has(dl.meta) .bio {
   margin-top: 14px;
+  line-height: 23px;
 }
 
 dl.meta {
@@ -230,7 +231,7 @@ dl.meta {
   column-gap: 24px;
   row-gap: 6px;
   font-size: 13px;
-  line-height: 20px;
+  line-height: 19px;
   color: var(--muted);
 }
 
@@ -258,13 +259,13 @@ dl.meta dd {
 .prose h2 {
   font-size: 15px;
   font-weight: 500;
-  line-height: 25px;
+  line-height: 23px;
 }
 
 .prose p {
   margin-top: 8px;
   font-size: 15px;
-  line-height: 25px;
+  line-height: 23px;
   color: var(--muted);
 }
 
@@ -529,7 +530,7 @@ dl.meta dd {
   margin-top: 12px;
   padding-left: 18px;
   font-size: 15px;
-  line-height: 25px;
+  line-height: 23px;
   color: var(--muted);
 }
 
@@ -722,6 +723,10 @@ dl.meta dd {
     line-height: 23px;
   }
 
+  header:has(dl.meta) .bio {
+    line-height: 21px;
+  }
+
   .list li {
     font-size: 14px;
   }
@@ -772,7 +777,11 @@ dl.meta dd {
   }
 
   .prose h2,
-  .prose p,
+  .prose p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
   .gate input[type="password"],
   .gate button {
     font-size: 14px;
@@ -805,7 +814,7 @@ dl.meta dd {
 
   .prose ul {
     font-size: 14px;
-    line-height: 23px;
+    line-height: 21px;
   }
 
   .trio {
