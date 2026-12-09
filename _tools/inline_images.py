@@ -21,6 +21,7 @@ MIME = {
     '.avif': 'image/avif',
     '.gif': 'image/gif',
     '.svg': 'image/svg+xml',
+    '.mp4': 'video/mp4',
 }
 
 src_path, out_path = sys.argv[1], sys.argv[2]
