@@ -361,8 +361,8 @@ footer a:hover {
 }
 
 .prose .customer .quote p {
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 14px;
+  line-height: 22px;
 }
 
 .prose .customer .quote figcaption {
@@ -438,14 +438,15 @@ footer a:hover {
 
 .prose .quote p {
   margin-top: 0;
-  font-size: 18px;
-  line-height: 28px;
-  letter-spacing: -0.005em;
+  font-size: 17px;
+  line-height: 27px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
 .prose .quote figcaption {
-  margin-top: 10px;
+  margin-top: 5px;
   font-size: 14px;
   line-height: 21px;
   color: var(--faint);
@@ -747,8 +748,8 @@ footer a:hover {
   }
 
   .prose .quote p {
-    font-size: 16px;
-    line-height: 25px;
+    font-size: 15px;
+    line-height: 24px;
   }
 
   .prose .quote figcaption,
