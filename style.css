@@ -217,30 +217,30 @@ footer a:hover {
   color: var(--faint);
 }
 
+/* Case study headers: subtitle sits a little closer to the title. */
+header:has(dl.meta) .bio {
+  margin-top: 14px;
+}
+
 dl.meta {
-  margin: 20px 0 0;
+  margin: 32px 0 0;
+  max-width: 584px;
   display: grid;
-  gap: 0;
+  grid-template-columns: max-content 1fr;
+  column-gap: 24px;
+  row-gap: 6px;
   font-size: 13px;
   line-height: 20px;
-  color: var(--faint);
-}
-
-dl.meta div {
-  display: flex;
-  gap: 0.35em;
-}
-
-dl.meta dt {
-  flex-shrink: 0;
-  font-weight: 500;
   color: var(--muted);
 }
 
-dl.meta dt::after {
-  content: " ·";
-  font-weight: 400;
-  color: var(--faint);
+dl.meta div {
+  display: contents;
+}
+
+dl.meta dt {
+  font-weight: 500;
+  color: var(--text);
 }
 
 dl.meta dd {
@@ -278,6 +278,13 @@ dl.meta dd {
   height: auto;
   border-radius: 8px;
   background: var(--rule);
+}
+
+/* One consistent hairline around every case study image, drawn just inside its edge. */
+.shot,
+.hscroll img {
+  outline: 1px solid rgb(233 235 235 / 45%);
+  outline-offset: -1px;
 }
 
 .hero {
@@ -319,6 +326,11 @@ dl.meta dd {
 /* Images with transparent edges get a white card behind them. */
 .shot.on-white {
   background: #fff;
+}
+
+/* Images that bring their own translucent canvas skip the grey card. */
+.shot.clear {
+  background: none;
 }
 
 /* Phone screens sit whole on a white card. */
