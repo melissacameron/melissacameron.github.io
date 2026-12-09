@@ -1,2 +1,6 @@
 .DS_Store
 BackgroundTest.framer/
+
+# Unencrypted sources and the password for protected pages.
+# Only the encrypted output (e.g. /carbon-credit-modeling/) is committed.
+_private/

@@ -81,6 +81,24 @@ section {
   margin-top: 56px;
 }
 
+/* Case studies table: project, company, then years at the end. */
+.list.cases {
+  grid-template-columns: 1fr auto auto;
+}
+
+.cases .year {
+  padding-left: 64px;
+  text-align: right;
+}
+
+/* Small label above a table (used on /projects). */
+.list-heading {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--faint);
+}
+
 .list {
   list-style: none;
   border-top: 1px solid var(--rule);
@@ -156,6 +174,444 @@ footer a:hover {
   text-underline-offset: 4px;
 }
 
+/* Project pages */
+/* The back link sits where the circle is on the homepage: same top, same gap to the h1. */
+.back-link {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.project header {
+  padding-top: 0;
+}
+
+.back-link,
+.project footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link:hover,
+.project footer a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
+}
+
+.project h1 {
+  max-width: 584px;
+  line-height: 1.15;
+}
+
+.meta {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.prose {
+  max-width: 584px;
+}
+
+.prose section {
+  margin-top: 48px;
+}
+
+.prose h2 {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 25px;
+}
+
+.prose p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--muted);
+}
+
+.prose p + p {
+  margin-top: 16px;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: var(--rule);
+}
+
+.hero {
+  margin-top: 48px;
+}
+
+/* On wide screens the hero breaks out past the text column, centered on the page. */
+@media (min-width: 1000px) {
+  .hero {
+    width: min(1080px, calc(100vw - 96px));
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Image layouts for case studies */
+/* Hero made of three images side by side: photo, phone screen, dashboard. */
+.trio {
+  display: grid;
+  grid-template-columns: 1.45fr 0.62fr 1.7fr;
+  gap: 12px;
+  height: clamp(220px, 34vw, 400px);
+}
+
+.trio .shot-link,
+.trio .shot {
+  height: 100%;
+}
+
+/* Fill the box and crop the edges (photos, dashboards). */
+.shot.cover {
+  object-fit: cover;
+}
+
+.shot.top-left {
+  object-position: left top;
+}
+
+/* Images with transparent edges get a white card behind them. */
+.shot.on-white {
+  background: #fff;
+}
+
+/* Phone screens sit whole on a white card. */
+.shot.phone {
+  object-fit: contain;
+  background: #fff;
+}
+
+/* A row of phone screens on one white card. */
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 32px 24px 0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.phones .shot {
+  max-width: 215px;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+/* Images side by side. Set columns inline in proportion to each image's
+   width/height so they come out the same height. */
+.pair {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+/* Customer cards */
+.customers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 24px;
+  margin-top: 32px;
+}
+
+.customer .shot {
+  aspect-ratio: 4 / 3;
+}
+
+.prose .customer h3 {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.prose .customer p {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.prose .customer .segment {
+  margin-top: 0;
+  color: var(--faint);
+}
+
+.prose .customer .quote {
+  margin-top: 16px;
+  padding-left: 14px;
+}
+
+.prose .customer .quote p {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.prose .customer .quote figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.prose .customer .customer-link {
+  margin-top: 12px;
+}
+
+.ext {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.ext .arrow {
+  color: var(--faint);
+}
+
+.ext:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
+}
+
+.ext:hover .arrow {
+  color: var(--text);
+}
+
+/* Placeholder for a visual that isn't made yet. Same 16:9 shape as the screenshots. */
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+  border: 1px dashed var(--rule);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rule) 25%, transparent);
+  color: var(--faint);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Visuals inside the text run the full content width, wider than the paragraphs. */
+.prose .wide {
+  margin-top: 32px;
+}
+
+.prose .wide + .wide {
+  margin-top: 24px;
+}
+
+/* Text that picks up again after a visual. */
+.prose .wide + p {
+  margin-top: 32px;
+}
+
+@media (min-width: 761px) {
+  .prose .wide {
+    width: min(720px, calc(100vw - 48px));
+  }
+}
+
+/* Pull quote */
+.prose .quote {
+  margin-top: 28px;
+  padding-left: 20px;
+  border-left: 1px solid var(--faint);
+}
+
+.prose .quote p {
+  margin-top: 0;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+
+.prose .quote figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--faint);
+}
+
+.prose .quote + .wide {
+  margin-top: 40px;
+}
+
+.prose .quote + .quote {
+  margin-top: 24px;
+}
+
+.prose .quote + p {
+  margin-top: 28px;
+}
+
+/* A note to self in draft copy, so it can't be missed before publishing. */
+.todo {
+  color: #d9541f;
+}
+
+/* Short list inside the text, e.g. search queries */
+.prose ul {
+  margin-top: 12px;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--muted);
+}
+
+.prose ul + p {
+  margin-top: 16px;
+}
+
+.prose strong {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.prose li + li {
+  margin-top: 4px;
+}
+
+.prose li::marker {
+  color: var(--faint);
+}
+
+.shot-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 32px;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox::backdrop {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 760px) {
+  .lightbox {
+    padding: 12px;
+  }
+}
+
+.gallery {
+  display: grid;
+  gap: 24px;
+  margin-top: 56px;
+}
+
+/* Password prompt for protected pages */
+.hidden {
+  display: none !important;
+}
+
+.gate {
+  margin-top: 32px;
+  max-width: 360px;
+}
+
+.gate-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 0.15s;
+}
+
+.gate-field:focus-within {
+  border-color: var(--faint);
+}
+
+.gate input[type="password"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.gate input[type="password"]::placeholder {
+  color: var(--faint);
+}
+
+.gate button {
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 450;
+  cursor: pointer;
+}
+
+.gate button:hover {
+  color: var(--text);
+}
+
+.gate-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--faint);
+  cursor: pointer;
+}
+
+.gate-remember input {
+  margin: 0;
+  accent-color: #f2602a;
+}
+
+.gate-error {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #d9541f;
+}
+
 @media (max-width: 760px) {
   main {
     padding: 88px 20px 64px;
@@ -177,6 +633,7 @@ footer a:hover {
 
   .year,
   .aside,
+  .list-heading,
   footer {
     font-size: 13px;
   }
@@ -199,5 +656,92 @@ footer a:hover {
 
   .title {
     grid-column: 2;
+  }
+
+  /* Phones: project on its own line, then company and years beneath it. */
+  .list.cases {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cases .company {
+    grid-column: 1 / -1;
+  }
+
+  .cases .title {
+    grid-column: 1;
+  }
+
+  .cases .year {
+    grid-column: 2;
+    padding-left: 0;
+  }
+
+  .prose h2,
+  .prose p,
+  .gate input[type="password"],
+  .gate button {
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  .meta,
+  .gate-remember,
+  .gate-error {
+    font-size: 13px;
+  }
+
+  .prose section {
+    margin-top: 40px;
+  }
+
+  .back-link {
+    font-size: 13px;
+  }
+
+  .prose .quote p {
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .prose .quote figcaption,
+  .visual {
+    font-size: 13px;
+  }
+
+  .prose ul {
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  .trio {
+    grid-template-columns: 1fr 0.55fr;
+    height: 260px;
+  }
+
+  .trio .shot-link:last-child {
+    display: none;
+  }
+
+  .phones {
+    gap: 8px;
+    padding: 16px 12px 0;
+  }
+
+  .customers {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero {
+    margin-top: 40px;
+  }
+
+  .gallery {
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .shot {
+    border-radius: 6px;
   }
 }

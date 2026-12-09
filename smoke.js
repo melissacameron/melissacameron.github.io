@@ -36,6 +36,9 @@ const PALETTES = {
 };
 
 const el = document.querySelector('.smoke');
+// <div class="smoke" data-circle="hidden"> keeps the smoke but parks the circle
+// just above the top of the screen (used on project pages).
+const hideCircle = el && el.dataset.circle === 'hidden';
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -63,6 +66,9 @@ function circleLayout() {
       cx = first.left + s.circleDiameter / 2;
       cy = first.top - s.circleGap - s.circleDiameter / 2;
     }
+  }
+  if (hideCircle) {
+    cy = -s.circleDiameter;
   }
   const scale = s.circleDiameter / (0.99 * B);
   // Keep the smoke looking the same as at the tuned scale/size: the shader
