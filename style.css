@@ -438,8 +438,8 @@ footer a:hover {
 
 .prose .quote p {
   margin-top: 0;
-  font-size: 17px;
-  line-height: 27px;
+  font-size: 16px;
+  line-height: 23px;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -470,6 +470,10 @@ footer a:hover {
 }
 
 .prose .quote + p {
+  margin-top: 28px;
+}
+
+.prose .quote + ul {
   margin-top: 28px;
 }
 
@@ -749,7 +753,7 @@ footer a:hover {
 
   .prose .quote p {
     font-size: 15px;
-    line-height: 24px;
+    line-height: 22px;
   }
 
   .prose .quote figcaption,
