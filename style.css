@@ -351,6 +351,11 @@ dl.meta dd {
   background: none;
 }
 
+/* Transparent diagrams get the same soft canvas the composed screenshots carry. */
+.shot.canvas {
+  background: rgb(235 235 235 / 35%);
+}
+
 /* Screen recordings sit inset on a soft canvas, like the composed screenshots. */
 .shot.video-frame {
   padding: 6% 7%;
