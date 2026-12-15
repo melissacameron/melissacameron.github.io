@@ -274,9 +274,9 @@ dl.meta dd {
 }
 
 .prose h2 {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 23px;
+  line-height: 26px;
 }
 
 .prose p {
@@ -808,7 +808,11 @@ dl.meta dd {
     padding-left: 0;
   }
 
-  .prose h2,
+  .prose h2 {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
   .prose p {
     font-size: 14px;
     line-height: 21px;
